@@ -123,6 +123,19 @@
     .product-modal__details { padding: 24px 28px 36px; }
     .product-modal__name { font-family: var(--font-heading); font-weight: 500; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
     .product-modal__price { font-family: var(--font-body); font-size: 1rem; color: rgba(0,0,0,0.5); margin-bottom: 18px; }
+    /* discounts + sold out */
+    .price-was { text-decoration: line-through; opacity: 0.45; margin-right: 7px; }
+    .price-now { color: var(--maroon, #8a3a3a); }
+    .soldout-badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.78); color: #fff; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; z-index: 6; pointer-events: none; }
+    /* back-in-stock notify */
+    .notify-box { margin-top: 14px; }
+    .notify-toggle { width: 100%; background: none; border: 1px solid rgba(0,0,0,0.3); padding: 12px; font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; color: var(--black); transition: background 0.2s; }
+    .notify-toggle:hover { background: rgba(0,0,0,0.04); }
+    .notify-form { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .notify-form input { padding: 11px 12px; border: 1px solid rgba(0,0,0,0.2); background: var(--parchment); font-family: var(--font-body); font-size: 0.85rem; color: var(--black); }
+    .notify-form input:focus { outline: none; border-color: var(--black); }
+    .notify-msg { font-size: 0.78rem; color: var(--maroon, #8a3a3a); min-height: 1em; margin: 2px 0 0; }
+    .notify-msg.ok { color: #3f7d55; }
     .product-modal__desc { font-family: var(--font-body); font-size: 0.88rem; line-height: 1.8; color: rgba(0,0,0,0.65); margin-bottom: 24px; list-style: none; }
     .product-modal__desc li { padding: 3px 0 3px 14px; position: relative; }
     .product-modal__desc li::before { content: '·'; position: absolute; left: 0; color: var(--silver-mid); }
@@ -388,6 +401,15 @@
         <p class="product-modal__price" id="modalPrice"></p>
         <ul class="product-modal__desc" id="modalDesc"></ul>
         <a href="#" id="modalWhatsapp" target="_blank" class="cta-chrome" style="width:100%;"><span>Enquire on WhatsApp</span></a>
+        <div class="notify-box" id="notifyBox" style="display:none;">
+          <button type="button" class="notify-toggle" id="notifyToggle">Notify me when it's back</button>
+          <div class="notify-form" id="notifyForm" style="display:none;">
+            <input type="text" id="notifyName" placeholder="Your name (optional)" autocomplete="name">
+            <input type="tel" id="notifyNumber" placeholder="WhatsApp number (with country code)" autocomplete="tel">
+            <button type="button" class="cta-chrome" id="notifySubmit" style="width:100%;"><span>Notify me on WhatsApp</span></button>
+            <p class="notify-msg" id="notifyMsg"></p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -455,6 +477,41 @@
     var productMap = {};    /* id -> piece */
     var allLooks = [];      /* live looks */
     var SHOW_PRICES = true;
+    var SETTINGS = {};      /* data.settings (prices, sitewide sale) */
+    var WORKER_URL = "https://forewrd-admin.salonipatel202.workers.dev"; /* the admin Worker (same one the panel uses); change here if the Worker is ever renamed */
+    var notifyPiece = null;
+
+    /* ---- PRICING: discounts (sitewide > collection > per-piece) + sold out ---- */
+    function parsePrice(v){ if(v==null) return null; var n=parseInt(String(v).replace(/[^0-9]/g,''),10); return isNaN(n)?null:n; }
+    function fmtPrice(n){ try{ return '₹ '+Number(n).toLocaleString('en-IN'); }catch(e){ return '₹ '+n; } }
+    function activeCollectionSale(p){
+      var pct = null;
+      (CATALOGUE.collections||[]).forEach(function(c){
+        if(pct===null && c.sale && c.sale.active && (+c.sale.percent)>0 && (p.collections||[]).indexOf(c.id)>=0) pct = +c.sale.percent;
+      });
+      return pct;
+    }
+    function priceInfo(p){
+      var orig = parsePrice(p.price), now = null;
+      var sw = SETTINGS.sitewideSale;
+      if(sw && sw.active && (+sw.percent)>0 && orig!=null){ now = Math.round(orig*(1-(+sw.percent)/100)); }
+      else {
+        var cs = activeCollectionSale(p);
+        if(cs!=null && orig!=null){ now = Math.round(orig*(1-cs/100)); }
+        else if(p.discount && p.discount.type && p.discount.type!=='none'){
+          if(p.discount.type==='percent'){ var pc=parseFloat(p.discount.value)||0; if(pc>0 && orig!=null) now = Math.round(orig*(1-pc/100)); }
+          else if(p.discount.type==='price'){ var sp=parsePrice(p.discount.value); if(sp!=null) now = sp; }
+        }
+      }
+      if(now!=null && orig!=null && now>=orig) now = null; /* ignore a "discount" that isn't cheaper */
+      return { origStr: p.price, saleStr: (now!=null ? fmtPrice(now) : null) };
+    }
+    function priceHtmlFor(p){
+      if(!SHOW_PRICES) return '';
+      var pi = priceInfo(p);
+      if(pi.saleStr) return '<p class="product-card__price"><span class="price-was">'+pi.origStr+'</span> <span class="price-now">'+pi.saleStr+'</span></p>';
+      return '<p class="product-card__price">'+pi.origStr+'</p>';
+    }
 
     function buildCard(p) {
       var c = document.createElement('div'); c.className = 'product-card';
@@ -466,8 +523,9 @@
         dots = '<div class="product-card__dots">'+p.images.map(function(_,i){ return '<span class="product-card__dot '+(i===0?'active':'')+'" data-index="'+i+'"></span>'; }).join('')+'</div>';
       }
       var wa = 'https://wa.me/919167077708?text='+encodeURIComponent("Hi, I'm interested in the "+p.name);
-      var priceHtml = SHOW_PRICES ? '<p class="product-card__price">'+p.price+'</p>' : '';
-      c.innerHTML = '<div class="product-card__image-wrap">'+imgs+arrows+dots+'</div><div class="product-card__info"><p class="product-card__name">'+p.name+'</p>'+priceHtml+'</div><a href="'+wa+'" target="_blank" class="product-card__whatsapp" title="Enquire">'+WA+'</a>';
+      var priceHtml = priceHtmlFor(p);
+      var soldHtml = p.soldOut ? '<span class="soldout-badge">Sold Out</span>' : '';
+      c.innerHTML = '<div class="product-card__image-wrap">'+imgs+arrows+dots+soldHtml+'</div><div class="product-card__info"><p class="product-card__name">'+p.name+'</p>'+priceHtml+'</div><a href="'+wa+'" target="_blank" class="product-card__whatsapp" title="Enquire">'+WA+'</a>';
       if (multi) {
         var idx = 0;
         var imgEls = c.querySelectorAll('.product-card__image-wrap img');
@@ -587,15 +645,51 @@
       var h = p.images.map(function(f,i){ return '<img src="'+path+f+'" alt="'+p.name+'" class="'+(i===0?'active':'')+'" data-index="'+i+'">'; }).join('');
       if (multi) { h += '<button class="modal__arrow modal__arrow--left" onclick="modalNav(-1)">'+ARROW+'</button><button class="modal__arrow modal__arrow--right" onclick="modalNav(1)">'+ARROW+'</button><div class="modal__dots">'+p.images.map(function(_,i){ return '<span class="modal__dot '+(i===0?'active':'')+'" onclick="modalGoTo('+i+')"></span>'; }).join('')+'</div>'; }
       wrap.innerHTML = h;
+      if (p.soldOut) wrap.insertAdjacentHTML('beforeend', '<span class="soldout-badge">Sold Out</span>');
       document.getElementById('modalName').textContent = p.name;
       var mPrice = document.getElementById('modalPrice');
-      mPrice.textContent = SHOW_PRICES ? p.price : '';
-      mPrice.style.display = SHOW_PRICES ? '' : 'none';
+      if (!SHOW_PRICES) { mPrice.style.display = 'none'; }
+      else {
+        var pi = priceInfo(p);
+        mPrice.style.display = '';
+        mPrice.innerHTML = pi.saleStr ? '<span class="price-was">'+pi.origStr+'</span> <span class="price-now">'+pi.saleStr+'</span>' : pi.origStr;
+      }
       var dl = document.getElementById('modalDesc'); dl.innerHTML = '';
       if (p.desc) p.desc.split('|').forEach(function(s){ var li = document.createElement('li'); li.textContent = s.trim(); dl.appendChild(li); });
       document.getElementById('modalWhatsapp').href = 'https://wa.me/919167077708?text='+encodeURIComponent("Hi, I'm interested in the "+p.name);
+      setupNotify(p);
       document.getElementById('productModal').classList.add('open'); document.body.style.overflow = 'hidden';
     }
+    function setupNotify(p){
+      var box=document.getElementById('notifyBox');
+      notifyPiece = p;
+      if(!p.soldOut || !WORKER_URL){ box.style.display='none'; return; }
+      box.style.display='';
+      document.getElementById('notifyForm').style.display='none';
+      var msg=document.getElementById('notifyMsg'); msg.textContent=''; msg.className='notify-msg';
+      document.getElementById('notifyName').value=''; document.getElementById('notifyNumber').value='';
+    }
+    document.getElementById('notifyToggle').addEventListener('click', function(){
+      var f=document.getElementById('notifyForm'); f.style.display = (f.style.display==='none') ? 'flex' : 'none';
+    });
+    document.getElementById('notifySubmit').addEventListener('click', function(){
+      var msg=document.getElementById('notifyMsg');
+      var number=document.getElementById('notifyNumber').value.trim();
+      var name=document.getElementById('notifyName').value.trim();
+      if(number.replace(/[^0-9]/g,'').length < 7){ msg.className='notify-msg'; msg.textContent='Please enter a valid WhatsApp number with country code.'; return; }
+      if(!notifyPiece){ return; }
+      msg.className='notify-msg'; msg.textContent='Sending…';
+      fetch(WORKER_URL.replace(/\/$/,'')+'/api/notify', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ pieceId: notifyPiece.id, pieceName: notifyPiece.name, number: number, name: name })
+      })
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(res.ok){ msg.className='notify-msg ok'; msg.textContent="Done — we'll WhatsApp you when it's back in stock."; document.getElementById('notifyForm').style.display='none'; }
+        else { msg.className='notify-msg'; msg.textContent=(res.j && res.j.error) || 'Something went wrong. Please try again.'; }
+      })
+      .catch(function(){ msg.className='notify-msg'; msg.textContent='Could not reach the server. Please try again.'; });
+    });
     function modalNav(d) { if(!mProd) return; mIdx=(mIdx+d+mProd.images.length)%mProd.images.length; updModal(); }
     function modalGoTo(i) { mIdx=i; updModal(); }
     function updModal() {
@@ -648,6 +742,7 @@
       fetch('data/products.json', { cache: 'no-store' })
         .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
         .then(function(data){
+          SETTINGS = data.settings || {};
           SHOW_PRICES = data.settings ? data.settings.showPrices !== false : true;
           CATALOGUE.categories = data.categories || [];
           CATALOGUE.collections = (data.collections || []).filter(function(c){ return c.status !== 'draft'; });
