@@ -115,6 +115,32 @@
   .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
   .field textarea{resize:vertical;min-height:64px;}
   .field .hint{font-size:11px;color:var(--muted);margin-top:5px;}
+  .switch-inline{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:400;cursor:pointer;}
+  .switch-inline input{width:auto;}
+  .disc-row{display:flex;gap:10px;}
+  .disc-row select{flex:0 0 150px;}
+  .disc-row input{flex:1;}
+  .coll-sale{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);letter-spacing:.04em;}
+  .coll-sale input[type=checkbox]{width:auto;}
+  .coll-sale-pct{width:52px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:12px;}
+  .wl-group{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;}
+  .wl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--line);}
+  .wl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);}
+  .wl-row:last-child{border-bottom:none;}
+  .wl-who{display:flex;flex-direction:column;font-size:13px;}
+  .wl-who span{color:var(--muted);font-size:12px;}
+  .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);}
+  .sg-edit{width:100%;border-collapse:collapse;}
+  .sg-edit th,.sg-edit td{padding:3px;}
+  .sg-edit input{width:100%;min-width:50px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:12px;}
+  .sg-how-row{display:flex;gap:8px;margin-bottom:8px;}
+  .sg-how-row input{flex:1;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13px;}
+  .sg-how-row input:first-child{flex:0 0 110px;}
+  #tab-pages textarea,#tab-pages .field input{width:100%;}
+  #tab-homepage textarea,#tab-homepage .field input{width:100%;}
+  .hp-imgs{display:flex;gap:20px;flex-wrap:wrap;}
+  .hp-thumb{width:120px;height:150px;border:1px solid var(--line);border-radius:8px;background:#efece6 center/contain no-repeat;margin-bottom:8px;}
+  .hp-thumb.empty{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
   .thumbs .t{position:relative;width:56px;height:72px;border-radius:6px;background:var(--bg) center/cover no-repeat;border:1px solid var(--line);}
@@ -186,6 +212,9 @@
       <div class="nav-item active" data-tab="pieces">Pieces</div>
       <div class="nav-item" data-tab="collections">Collections</div>
       <div class="nav-item" data-tab="looks">Looks</div>
+      <div class="nav-item" data-tab="homepage">Homepage</div>
+      <div class="nav-item" data-tab="waitlist">Waitlist</div>
+      <div class="nav-item" data-tab="pages">Pages</div>
       <div class="nav-item" data-tab="settings">Settings</div>
     </nav>
     <div class="foot">
@@ -238,6 +267,60 @@
       <div class="empty hidden" id="lookEmpty">No looks yet.</div>
     </section>
 
+    <!-- HOMEPAGE -->
+    <section id="tab-homepage" class="hidden">
+      <div class="topbar"><h1>Homepage</h1></div>
+      <p class="sub">Swap the images and text on each homepage slide. Use transparent PNGs for the images. The layout and animation stay exactly the same.</p>
+      <div id="hpSlides"></div>
+      <input type="file" accept="image/*" id="hpFile" style="display:none;">
+    </section>
+
+    <!-- WAITLIST -->
+    <section id="tab-waitlist" class="hidden">
+      <div class="topbar"><h1>Waitlist</h1><button class="btn ghost" id="wlRefresh" type="button">Refresh</button></div>
+      <p class="sub">People waiting to hear when a sold-out piece is back. When you set a piece back in stock (un-tick Sold out on the piece and Publish), message everyone here — one tap opens WhatsApp with the note ready to send. Clear the list once you've told them.</p>
+      <div id="wlList"></div>
+    </section>
+
+    <!-- PAGES -->
+    <section id="tab-pages" class="hidden">
+      <div class="topbar"><h1>Pages</h1></div>
+      <p class="sub">Edit the words on your Story, Contact and Size Guide pages. Changes go live when you Publish.</p>
+
+      <div class="setcard">
+        <h3>Story page</h3>
+        <div class="field"><label>Hero title</label><input data-pp="story.title"></div>
+        <div class="field"><label>Paragraph 1</label><textarea data-pp="story.p1" rows="3"></textarea></div>
+        <div class="field"><label>Paragraph 2</label><textarea data-pp="story.p2" rows="3"></textarea></div>
+        <div class="field"><label>Highlighted quote</label><textarea data-pp="story.philosophy" rows="2"></textarea></div>
+        <div class="field"><label>Paragraph 3</label><textarea data-pp="story.p3" rows="3"></textarea></div>
+        <div class="field"><label>Paragraph 4</label><textarea data-pp="story.p4" rows="3"></textarea></div>
+        <div class="field"><label>Closing line</label><input data-pp="story.p5"></div>
+        <div class="field"><label>Button text</label><input data-pp="story.cta"></div>
+      </div>
+
+      <div class="setcard">
+        <h3>Contact page</h3>
+        <div class="field"><label>Small label</label><input data-pp="contact.label"></div>
+        <div class="field"><label>Title</label><input data-pp="contact.title"></div>
+        <div class="field"><label>Body</label><textarea data-pp="contact.body" rows="3"></textarea></div>
+        <div class="field"><label>Instagram link</label><input data-pp="contact.instagram"></div>
+        <div class="field"><label>Email</label><input data-pp="contact.email"></div>
+        <div class="field"><label>WhatsApp number (country code + number, digits only)</label><input data-pp="contact.whatsapp"></div>
+      </div>
+
+      <div class="setcard">
+        <h3>Size Guide page</h3>
+        <div class="field"><label>Small label</label><input data-pp="sizeGuide.label"></div>
+        <div class="field"><label>Intro</label><textarea data-pp="sizeGuide.intro" rows="2"></textarea></div>
+        <div class="field"><label>Table heading</label><input data-pp="sizeGuide.clothingTitle"></div>
+        <div class="field"><label>Measurements table</label><div id="sgTable"></div><button class="btn ghost" id="sgAddRow" type="button" style="margin-top:8px;">+ Add size row</button></div>
+        <div class="field"><label>“How to measure” heading</label><input data-pp="sizeGuide.howTitle"></div>
+        <div class="field"><label>How to measure</label><div id="sgHow"></div><button class="btn ghost" id="sgAddHow" type="button" style="margin-top:8px;">+ Add measurement</button></div>
+        <div class="field"><label>Closing note</label><textarea data-pp="sizeGuide.note" rows="2"></textarea></div>
+      </div>
+    </section>
+
     <!-- SETTINGS -->
     <section id="tab-settings" class="hidden">
       <div class="topbar"><h1>Settings</h1></div>
@@ -254,6 +337,13 @@
         </div>
 
         <div class="setcard">
+          <h3>Sitewide sale</h3>
+          <p>Take a percentage off every piece on the site. While this is on, it overrides individual piece and collection discounts.</p>
+          <label class="switch-inline"><input type="checkbox" id="swSaleActive"> Sitewide sale on</label>
+          <div class="disc-row" style="margin-top:12px;max-width:220px;"><input type="number" id="swSalePct" min="0" max="90" placeholder="% off — e.g. 15"></div>
+        </div>
+
+        <div class="setcard">
           <h3>Categories</h3>
           <p>The groups pieces are sorted into (Tops, Bottoms…). Add a new one here, then assign pieces to it from each piece. A category can only be removed once no pieces use it.</p>
           <div class="mlist" id="catList"></div>
@@ -263,11 +353,6 @@
           </div>
         </div>
 
-        <div class="setcard">
-          <h3>Homepage looks</h3>
-          <p>Tick the looks to feature on the homepage and order them with the arrows. (This is saved now; the live homepage starts using it in the next phase.)</p>
-          <div class="mlist" id="hpLookList"></div>
-        </div>
       </div>
     </section>
   </main>
@@ -299,6 +384,16 @@
     </div>
     <div class="field"><label>Visibility</label>
       <select id="pStatus"><option value="live">Live — shown on site</option><option value="draft">Draft — saved, not shown</option><option value="hidden">Hidden — temporarily off</option></select>
+    </div>
+    <div class="field"><label>Stock</label>
+      <label class="switch-inline"><input type="checkbox" id="pSoldOut"> Sold out — still shown on the site with a “Sold Out” badge</label>
+    </div>
+    <div class="field"><label>Discount</label>
+      <div class="disc-row">
+        <select id="pDiscType"><option value="none">No discount</option><option value="percent">% off</option><option value="price">Set sale price</option></select>
+        <input id="pDiscVal" placeholder="e.g. 20" style="display:none;">
+      </div>
+      <div class="hint">Shows the original price struck through with the new price. A sitewide or collection sale, if on, overrides this.</div>
     </div>
     <div class="field"><label>Collections</label>
       <div class="pieces-pick" id="pColls"></div>
@@ -434,7 +529,45 @@ async function startApp(){
     if(!DATA.settings.homepageLooks) DATA.settings.homepageLooks = [];
     // backfill: every look needs a stable id; pieces + looks need a collections array
     DATA.looks.forEach(function(l){ if(!l.id) l.id = uniqueLookId(l.name); if(!l.collections) l.collections = []; });
-    DATA.products.forEach(function(p){ if(!p.collections) p.collections = []; });
+    DATA.products.forEach(function(p){ if(!p.collections) p.collections = []; if(p.soldOut===undefined) p.soldOut=false; if(!p.discount) p.discount={type:'none',value:''}; });
+    if(!DATA.settings.sitewideSale) DATA.settings.sitewideSale = {active:false,percent:0};
+    DATA.collections.forEach(function(c){ if(!c.sale) c.sale={active:false,percent:0}; });
+    // Seed the current page text as defaults so the editor is pre-filled without
+    // ever overwriting a live products.json — only missing keys are filled in.
+    DATA.pages = DATA.pages || {};
+    if(!DATA.pages.story) DATA.pages.story = {
+      title:"OUR STORY",
+      p1:"Fashion is one thing we’ve always shared a common love for growing up, as sisters - apart from food, of course haha. For a while now we’d been on a hunt for fashion that was expressive, functional and fun. For pieces with fun silhouettes and those that could be styled in multiple way.",
+      p2:"And after being unable to find that, we decided to take matters into our own hands and build this playground for fashion and share it with the world. We live by the fact that clothing is an extension of your personality. Almost like an introduction, or the first statement you make without saying a word.",
+      philosophy:"\"Forewrd Studio is built around this idea. Inspired by the word foreword — an introduction. \"",
+      p3:"We see every outfit as an opening line. A chance to set the tone, play around, and say a little something about yourself. We truly believe, the way you choose to express yourself says so much about who you are and what you wear is a big part of that. Every piece we design is created with utmost love and intention.",
+      p4:"We’re Meeti & Priyal, the sisters behind Forewrd Studio. And we’re building a space where fashion feels more fun and less intimidating, where you can experiment with pieces, dress for the plot, and slip into character however you’d like.",
+      p5:"Ready to find your opening line?",
+      cta:"View the Collection"
+    };
+    if(!DATA.pages.contact) DATA.pages.contact = {
+      label:"Get in Touch", title:"LET'S TALK",
+      body:"Every Forewrd Studio piece is made-to-order. We also offer custom sizing. To place an order, discuss sizing, or just say hello — reach out on WhatsApp or Instagram. We'd love to hear from you.",
+      instagram:"https://www.instagram.com/forewrd.studio/", email:"forewrdstudio@gmail.com", whatsapp:"919167077708"
+    };
+    if(!DATA.pages.sizeGuide) DATA.pages.sizeGuide = {
+      label:"Fit & Measurements",
+      intro:"Every FOREWRD piece is made-to-order. Use this guide as a starting point, we'll confirm your exact measurements on WhatsApp.",
+      clothingTitle:"Clothing",
+      headers:["Size","Bust","Waist","Hips","Shoulder"],
+      rows:[["XS","32\"","26\"","35\"","14\""],["S","34\"","28\"","37\"","14.5\""],["M","36\"","30\"","39\"","15\""],["L","38\"","32\"","41\"","15.5\""],["XL","40\"","34\"","43\"","16\""]],
+      howTitle:"How to Measure",
+      how:[{label:"Bust",text:"Measure around the fullest part of your chest, keeping the tape level."},{label:"Waist",text:"Measure the narrowest part of your natural waistline."},{label:"Hips",text:"Measure around the widest part of your hips."},{label:"Shoulder",text:"Measure from shoulder seam to shoulder seam across the back."}],
+      note:"Between sizes or unsure? Don't worry — since every piece is made-to-order, we can adjust to your exact measurements. Just reach out and we'll guide you."
+    };
+    var _sg=DATA.pages.sizeGuide; if(!_sg.headers) _sg.headers=['Size','Bust','Waist','Hips','Shoulder']; if(!_sg.rows) _sg.rows=[]; if(!_sg.how) _sg.how=[];
+    // homepage slides — seed from the current stage so the editor is pre-filled (live index.html keeps its fallback until published)
+    if(!DATA.homepage) DATA.homepage = { slides:[
+      {number:"01", name:"Metallic\nBlue\nSet", imgA:"", imgB:"assets/looks/look-1-b.png", link:"collection.html#look-1"},
+      {number:"02", name:"Cropped Denim Jacket\n& Denim Zipper Skirt", imgA:"assets/looks/look-2-a.png", imgB:"assets/looks/look-2-b.png", link:"collection.html#look-2"},
+      {number:"03", name:"Asymmetrical Peplum\nCorset &\nCherry Brown Jorts", imgA:"assets/looks/look-3-a.png", imgB:"assets/looks/look-3-b.png", link:"collection.html#look-6"},
+      {number:"04", name:"Asymmetrical Peplum\nCorset &\nHarem Pants", imgA:"assets/looks/look-4-a.png", imgB:"assets/looks/look-4-b.png", link:"collection.html#look-7"}
+    ]};
     // keep homepageLooks pointing only at looks that still exist
     var _ids = {}; DATA.looks.forEach(function(l){ _ids[l.id] = 1; });
     DATA.settings.homepageLooks = DATA.settings.homepageLooks.filter(function(id){ return _ids[id]; });
@@ -487,7 +620,31 @@ async function uploadImage(file, folder, idBase, index){
 }
 
 /* ---------------- render ---------------- */
-function renderAll(){ fillCatFilter(); renderPieces(); renderCollections(); renderLooks(); renderSettings(); renderCategories(); renderHomepageLooks(); }
+function renderAll(){ fillCatFilter(); renderPieces(); renderCollections(); renderLooks(); renderSettings(); renderCategories(); renderSitewideSale(); renderHomepage(); }
+
+function updDiscVal(){
+  var t = document.getElementById('pDiscType').value, v = document.getElementById('pDiscVal');
+  v.style.display = (t==='none') ? 'none' : '';
+  v.placeholder = (t==='percent') ? 'e.g. 20   (percent off)' : (t==='price' ? 'e.g. ₹ 1,999   (sale price)' : '');
+}
+document.getElementById('pDiscType').addEventListener('change', updDiscVal);
+
+function renderSitewideSale(){
+  var s = (DATA.settings && DATA.settings.sitewideSale) || {active:false,percent:0};
+  var a = document.getElementById('swSaleActive'), pct = document.getElementById('swSalePct');
+  if(a) a.checked = !!s.active;
+  if(pct){ pct.value = s.percent || ''; pct.disabled = !s.active; }
+}
+document.getElementById('swSaleActive').addEventListener('change', function(){
+  DATA.settings.sitewideSale = DATA.settings.sitewideSale || {active:false,percent:0};
+  DATA.settings.sitewideSale.active = this.checked;
+  setDirty(true); renderSitewideSale();
+});
+document.getElementById('swSalePct').addEventListener('change', function(){
+  DATA.settings.sitewideSale = DATA.settings.sitewideSale || {active:false,percent:0};
+  DATA.settings.sitewideSale.percent = Math.max(0, Math.min(90, parseInt(this.value||'0',10)||0));
+  setDirty(true); renderSitewideSale();
+});
 
 /* ---------------- categories helpers ---------------- */
 function catLabel(c){ return (c||'').replace(/-/g,' ').replace(/\b\w/g, function(m){return m.toUpperCase();}); }
@@ -541,6 +698,8 @@ function renderCollections(){
     row.innerHTML=
       '<span class="pill '+(c.status==='draft'?'draft':'live')+'">'+(c.status==='draft'?'Draft':'Live')+'</span>'+
       '<div class="mname">'+c.name+'<small>'+pc+' piece'+(pc===1?'':'s')+' · '+lc+' look'+(lc===1?'':'s')+'</small></div>'+
+      '<label class="coll-sale"><input type="checkbox" data-csale="'+i+'" '+((c.sale&&c.sale.active)?'checked':'')+'> Sale</label>'+
+      '<input class="coll-sale-pct" type="number" min="0" max="90" data-csalepct="'+i+'" value="'+((c.sale&&c.sale.percent)||'')+'" placeholder="%" '+((c.sale&&c.sale.active)?'':'disabled')+'>'+
       '<div class="macts">'+
         '<button class="iconbtn" data-cup="'+i+'" '+(i===0?'disabled':'')+' title="Move up">&#8593;</button>'+
         '<button class="iconbtn" data-cdown="'+i+'" '+(i===DATA.collections.length-1?'disabled':'')+' title="Move down">&#8595;</button>'+
@@ -615,7 +774,7 @@ function deleteCategory(c){
 
 /* ---------------- homepage looks ---------------- */
 function renderHomepageLooks(){
-  var wrap=document.getElementById('hpLookList'); wrap.innerHTML='';
+  var wrap=document.getElementById('hpLookList'); if(!wrap) return; wrap.innerHTML='';
   if(!DATA.looks.length){ wrap.innerHTML='<div class="empty">Add looks first, then choose which appear on the homepage.</div>'; return; }
   var hp=DATA.settings.homepageLooks||[];
   var byId={}; DATA.looks.forEach(function(l){ byId[l.id]=l; });
@@ -714,6 +873,11 @@ function openPiece(id){
     document.getElementById('pPrice').value = p.price||'';
     document.getElementById('pDesc').value = (p.desc||'').split('|').join('\n');
     document.getElementById('pStatus').value = p.status||'live';
+    document.getElementById('pSoldOut').checked = !!p.soldOut;
+    var _d = p.discount || {type:'none',value:''};
+    document.getElementById('pDiscType').value = _d.type || 'none';
+    document.getElementById('pDiscVal').value = (_d.type && _d.type!=='none') ? (_d.value||'') : '';
+    updDiscVal();
     pieceImages = (p.images||[]).slice();
     renderCheckColls('pColls', p.collections||[]);
     del.classList.remove('hidden');
@@ -724,6 +888,10 @@ function openPiece(id){
     document.getElementById('pPrice').value='';
     document.getElementById('pDesc').value='';
     document.getElementById('pStatus').value='live';
+    document.getElementById('pSoldOut').checked = false;
+    document.getElementById('pDiscType').value = 'none';
+    document.getElementById('pDiscVal').value = '';
+    updDiscVal();
     renderCheckColls('pColls', []);
     del.classList.add('hidden');
   }
@@ -777,6 +945,8 @@ function savePiece(){
     images: pieceImages.slice(),
     desc: document.getElementById('pDesc').value.split('\n').map(function(s){return s.trim();}).filter(Boolean).join('|'),
     status: document.getElementById('pStatus').value,
+    soldOut: document.getElementById('pSoldOut').checked,
+    discount: (function(){ var t=document.getElementById('pDiscType').value; return { type:t, value: t==='none' ? '' : document.getElementById('pDiscVal').value.trim() }; })(),
     collections: readCheckColls('pColls')
   };
   if(editingPieceId){
@@ -896,9 +1066,141 @@ document.querySelector('.nav').addEventListener('click', function(e){
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
   it.classList.add('active');
   var tab = it.dataset.tab;
-  ['pieces','collections','looks','settings'].forEach(function(t){
+  ['pieces','collections','looks','homepage','waitlist','pages','settings'].forEach(function(t){
     document.getElementById('tab-'+t).classList.toggle('hidden', t!==tab);
   });
+  if(tab==='waitlist') renderWaitlist();
+  if(tab==='pages') renderPages();
+  if(tab==='homepage') renderHomepage();
+});
+
+/* ---------------- homepage editor ---------------- */
+function renderHomepage(){
+  var wrap=document.getElementById('hpSlides'); if(!wrap||!DATA.homepage) return;
+  wrap.innerHTML='';
+  DATA.homepage.slides.forEach(function(s,i){
+    var imgs = (i===0 ? '' : hpImgBlock(i,'A',s.imgA)) + hpImgBlock(i,'B',s.imgB);
+    var card=document.createElement('div'); card.className='setcard';
+    card.innerHTML =
+      '<h3>Slide '+(i+1)+'</h3>'+
+      '<div class="field"><label>Number</label><input data-hp="'+i+'.number" value="'+escapeHtml(s.number||'')+'"></div>'+
+      '<div class="field"><label>Name (one line per row — shows stacked)</label><textarea data-hp="'+i+'.name" rows="3">'+escapeHtml(s.name||'')+'</textarea></div>'+
+      '<div class="field"><label>Links to</label><input data-hp="'+i+'.link" value="'+escapeHtml(s.link||'')+'" placeholder="collection.html#look-1"></div>'+
+      '<div class="hp-imgs">'+imgs+'</div>';
+    wrap.appendChild(card);
+  });
+}
+function hpImgBlock(i,which,path){
+  var label = which==='A' ? 'Image A (back / left)' : 'Image B (front / right)';
+  var thumb = path ? '<div class="hp-thumb" style="background-image:url(\'../'+escapeHtml(path)+'?t='+Date.now()+'\')"></div>' : '<div class="hp-thumb empty">No image</div>';
+  return '<div class="field"><label>'+label+'</label>'+thumb+'<button class="btn ghost" type="button" data-hpupload="'+which+i+'">Upload PNG</button></div>';
+}
+var hpTarget=null;
+document.getElementById('hpSlides').addEventListener('input', function(e){
+  var el=e.target; if(el.dataset.hp===undefined) return;
+  var parts=el.dataset.hp.split('.'); DATA.homepage.slides[+parts[0]][parts[1]]=el.value; setDirty(true);
+});
+document.getElementById('hpSlides').addEventListener('click', function(e){
+  var b=e.target.closest('[data-hpupload]'); if(!b) return;
+  var code=b.dataset.hpupload; hpTarget={ which:code.charAt(0), i:parseInt(code.slice(1),10) };
+  document.getElementById('hpFile').click();
+});
+document.getElementById('hpFile').addEventListener('change', async function(){
+  var f=this.files&&this.files[0]; if(!f||!hpTarget){ this.value=''; return; }
+  toast('Uploading…');
+  try{
+    var ext=(f.name.split('.').pop()||'png').toLowerCase();
+    var filename='slide'+(hpTarget.i+1)+'-'+hpTarget.which.toLowerCase()+'-'+Date.now()+'.'+ext;
+    var b64=await fileToBase64(f);
+    var r=await authFetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:filename,dir:'homepage',contentBase64:b64})});
+    var j=await r.json(); if(!r.ok) throw new Error(j.error||'Upload failed');
+    var path='assets/homepage/'+filename;
+    if(hpTarget.which==='A') DATA.homepage.slides[hpTarget.i].imgA=path; else DATA.homepage.slides[hpTarget.i].imgB=path;
+    setDirty(true); renderHomepage(); toast('Image uploaded');
+  }catch(e){ toast(String(e.message)||'Upload failed', true); }
+  this.value='';
+});
+
+/* ---------------- pages editor (Story / Contact / Size Guide) ---------------- */
+function getPagesPath(path){ var parts=path.split('.'),c=DATA.pages; for(var i=0;i<parts.length;i++){ if(c==null) return null; c=c[parts[i]]; } return c; }
+function setPagesPath(path,val){ var parts=path.split('.'),c=DATA.pages; for(var i=0;i<parts.length-1;i++){ if(c[parts[i]]==null) c[parts[i]]={}; c=c[parts[i]]; } c[parts[parts.length-1]]=val; }
+function renderPages(){
+  if(!DATA.pages) return;
+  Array.prototype.forEach.call(document.querySelectorAll('#tab-pages [data-pp]'), function(el){
+    var v=getPagesPath(el.getAttribute('data-pp')); el.value = (v==null?'':v);
+  });
+  renderSgTable(); renderSgHow();
+}
+function renderSgTable(){
+  var sg=DATA.pages.sizeGuide; var wrap=document.getElementById('sgTable'); if(!wrap||!sg) return; wrap.innerHTML='';
+  var tbl=document.createElement('table'); tbl.className='sg-edit';
+  var thr=document.createElement('tr');
+  (sg.headers||[]).forEach(function(h,ci){ var th=document.createElement('th'); var inp=document.createElement('input'); inp.value=h; inp.dataset.sgh=ci; th.appendChild(inp); thr.appendChild(th); });
+  thr.appendChild(document.createElement('th')); tbl.appendChild(thr);
+  (sg.rows||[]).forEach(function(row,ri){
+    var tr=document.createElement('tr');
+    row.forEach(function(cell,ci){ var td=document.createElement('td'); var inp=document.createElement('input'); inp.value=cell; inp.dataset.sgr=ri; inp.dataset.sgc=ci; td.appendChild(inp); tr.appendChild(td); });
+    var td=document.createElement('td'); var rm=document.createElement('button'); rm.className='iconbtn'; rm.type='button'; rm.innerHTML='&#10005;'; rm.dataset.sgdel=ri; td.appendChild(rm); tr.appendChild(td);
+    tbl.appendChild(tr);
+  });
+  wrap.appendChild(tbl);
+}
+function renderSgHow(){
+  var sg=DATA.pages.sizeGuide; var wrap=document.getElementById('sgHow'); if(!wrap||!sg) return; wrap.innerHTML='';
+  (sg.how||[]).forEach(function(h,i){
+    var row=document.createElement('div'); row.className='sg-how-row';
+    row.innerHTML='<input placeholder="Label" value="'+escapeHtml(h.label||'')+'" data-howl="'+i+'"><input placeholder="Description" value="'+escapeHtml(h.text||'')+'" data-howt="'+i+'"><button class="iconbtn" type="button" data-howdel="'+i+'">&#10005;</button>';
+    wrap.appendChild(row);
+  });
+}
+document.getElementById('tab-pages').addEventListener('input', function(e){
+  var el=e.target;
+  if(el.dataset.pp!==undefined){ setPagesPath(el.dataset.pp, el.value); setDirty(true); }
+  else if(el.dataset.sgh!==undefined){ DATA.pages.sizeGuide.headers[+el.dataset.sgh]=el.value; setDirty(true); }
+  else if(el.dataset.sgr!==undefined){ DATA.pages.sizeGuide.rows[+el.dataset.sgr][+el.dataset.sgc]=el.value; setDirty(true); }
+  else if(el.dataset.howl!==undefined){ DATA.pages.sizeGuide.how[+el.dataset.howl].label=el.value; setDirty(true); }
+  else if(el.dataset.howt!==undefined){ DATA.pages.sizeGuide.how[+el.dataset.howt].text=el.value; setDirty(true); }
+});
+document.getElementById('tab-pages').addEventListener('click', function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.sgdel!==undefined){ DATA.pages.sizeGuide.rows.splice(+b.dataset.sgdel,1); setDirty(true); renderSgTable(); }
+  else if(b.dataset.howdel!==undefined){ DATA.pages.sizeGuide.how.splice(+b.dataset.howdel,1); setDirty(true); renderSgHow(); }
+  else if(b.id==='sgAddRow'){ var n=(DATA.pages.sizeGuide.headers||['','','','','']).length; DATA.pages.sizeGuide.rows.push(new Array(n).fill('')); setDirty(true); renderSgTable(); }
+  else if(b.id==='sgAddHow'){ DATA.pages.sizeGuide.how.push({label:'',text:''}); setDirty(true); renderSgHow(); }
+});
+
+/* ---------------- waitlist (back-in-stock) ---------------- */
+async function renderWaitlist(){
+  var wrap=document.getElementById('wlList'); wrap.innerHTML='<div class="empty">Loading…</div>';
+  try{
+    var r=await authFetch('/api/waitlist');
+    var j=await r.json().catch(function(){return {};});
+    if(r.status===401){ wrap.innerHTML='<div class="empty">Session expired — please log out and back in.</div>'; return; }
+    if(!r.ok){ wrap.innerHTML='<div class="empty">'+((j&&j.error)||'Could not load the waitlist.')+'</div>'; return; }
+    var wl=(j&&j.waitlist)||[];
+    if(!wl.length){ wrap.innerHTML='<div class="empty">No one is waiting right now.</div>'; return; }
+    wrap.innerHTML='';
+    wl.forEach(function(group){
+      var backMsg='Good news! The '+(group.pieceName||'piece')+' you asked about is back in stock at FOREWRD Studio.';
+      var rows=group.entries.map(function(e){
+        var num=(e.number||'').replace(/[^0-9]/g,'');
+        var wa='https://wa.me/'+num+'?text='+encodeURIComponent(backMsg);
+        return '<div class="wl-row"><div class="wl-who"><b>'+(e.name?escapeHtml(e.name):'—')+'</b><span>'+escapeHtml(e.number||'')+'</span></div>'+
+          '<a class="btn sm" href="'+wa+'" target="_blank" rel="noopener">Message</a></div>';
+      }).join('');
+      var card=document.createElement('div'); card.className='wl-group';
+      card.innerHTML='<div class="wl-head"><div class="mname">'+escapeHtml(group.pieceName||group.pieceId)+'<small>'+group.count+' waiting</small></div>'+
+        '<button class="btn danger sm" type="button" data-wlclear="'+escapeHtml(group.pieceId)+'">Clear list</button></div>'+rows;
+      wrap.appendChild(card);
+    });
+  }catch(e){ wrap.innerHTML='<div class="empty">Could not reach the server.</div>'; }
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+document.getElementById('wlRefresh').onclick=renderWaitlist;
+document.getElementById('wlList').addEventListener('click', async function(e){
+  var b=e.target.closest('[data-wlclear]'); if(!b) return;
+  if(!confirm('Clear the waitlist for this piece? Do this after you’ve messaged everyone.')) return;
+  try{ await authFetch('/api/waitlist/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pieceId:b.dataset.wlclear})}); renderWaitlist(); }catch(e){}
 });
 
 /* collections manager wiring */
@@ -912,6 +1214,18 @@ document.getElementById('collList').addEventListener('click', function(e){
   else if(b.dataset.cstatus!==undefined) toggleCollectionStatus(+b.dataset.cstatus);
   else if(b.dataset.cdel!==undefined) deleteCollection(+b.dataset.cdel);
 });
+document.getElementById('collList').addEventListener('change', function(e){
+  var t=e.target;
+  if(t.dataset.csale!==undefined) setCollSale(+t.dataset.csale, t.checked, null);
+  else if(t.dataset.csalepct!==undefined) setCollSale(+t.dataset.csalepct, null, Math.max(0,Math.min(90,parseInt(t.value||'0',10)||0)));
+});
+function setCollSale(i, active, percent){
+  var c=DATA.collections[i]; if(!c) return;
+  c.sale = c.sale || {active:false,percent:0};
+  if(active!==null) c.sale.active = active;
+  if(percent!==null) c.sale.percent = percent;
+  setDirty(true); renderCollections();
+}
 
 /* categories manager wiring */
 document.getElementById('addCatBtn').onclick = addCategory;
@@ -921,15 +1235,7 @@ document.getElementById('catList').addEventListener('click', function(e){
   if(b.dataset.catdel!==undefined) deleteCategory(b.dataset.catdel);
 });
 
-/* homepage looks wiring */
-document.getElementById('hpLookList').addEventListener('click', function(e){
-  var b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.hpup!==undefined) moveHomepageLook(b.dataset.hpup,-1);
-  else if(b.dataset.hpdown!==undefined) moveHomepageLook(b.dataset.hpdown,1);
-});
-document.getElementById('hpLookList').addEventListener('change', function(e){
-  if(e.target.dataset.hptoggle!==undefined) toggleHomepageLook(e.target.dataset.hptoggle);
-});
+/* (old homepage-looks picker retired — the homepage is now edited in the Homepage tab) */
 
 document.getElementById('addPieceBtn').onclick = function(){ openPiece(null); };
 document.getElementById('pieceSearch').oninput = renderPieces;
