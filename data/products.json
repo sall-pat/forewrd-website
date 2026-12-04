@@ -116,7 +116,7 @@
       ],
       "desc": "Corset made up of 32 panels|Asymmetrical neckline and hemline|Size invisible jacket zip opener|Baby Pink lace up back adjuster",
       "status": "live",
-      "soldOut": true,
+      "soldOut": false,
       "discount": {
         "type": "none",
         "value": ""
@@ -1139,7 +1139,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-04T20:24:59.629Z",
+    "updatedAt": "2026-12-04T20:28:59.777Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
