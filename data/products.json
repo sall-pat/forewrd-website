@@ -7,13 +7,21 @@
       "cropped-denim-jacket-denim-zipper-skirt",
       "flare-black-denim-pants-duo-tone-deep-ne",
       "brown-quad-baggy-pants-maroon-bralette"
-    ]
+    ],
+    "sitewideSale": {
+      "active": false,
+      "percent": 0
+    }
   },
   "collections": [
     {
       "id": "the-opening-act-issue-001",
       "name": "The Opening Act — Issue: 001",
-      "status": "live"
+      "status": "live",
+      "sale": {
+        "active": false,
+        "percent": 0
+      }
     }
   ],
   "categories": [
@@ -40,7 +48,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "mb-bra",
@@ -57,7 +70,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "cbc",
@@ -75,7 +93,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "apc",
@@ -93,6 +116,11 @@
       ],
       "desc": "Corset made up of 32 panels|Asymmetrical neckline and hemline|Size invisible jacket zip opener|Baby Pink lace up back adjuster",
       "status": "live",
+      "soldOut": true,
+      "discount": {
+        "type": "none",
+        "value": ""
+      },
       "collections": [
         "the-opening-act-issue-001"
       ]
@@ -113,7 +141,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "stu",
@@ -131,7 +164,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "ibt",
@@ -150,7 +188,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "cfc",
@@ -168,7 +211,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "mbw",
@@ -186,7 +234,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "chm",
@@ -204,7 +257,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "cbj",
@@ -220,7 +278,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "bbp",
@@ -238,7 +301,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "hrm",
@@ -255,7 +323,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "bkp",
@@ -274,7 +347,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "bfd",
@@ -291,7 +369,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "dzs",
@@ -309,7 +392,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "cdj",
@@ -327,7 +415,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "fee",
@@ -342,7 +435,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "melb",
@@ -357,7 +455,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "slb",
@@ -372,7 +475,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "eme",
@@ -387,7 +495,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "gmee",
@@ -402,7 +515,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "trqb",
@@ -417,7 +535,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "trs",
@@ -432,7 +555,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "bsr",
@@ -447,7 +575,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "frgr",
@@ -462,7 +595,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "sqrg",
@@ -477,7 +615,12 @@
       "status": "hidden",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "pscarf",
@@ -493,7 +636,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "straight-quad-jeans-336z",
@@ -511,7 +659,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "rust-denim-jacket-z4ro",
@@ -531,7 +684,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "green-ombre-tulle-top-rzgw",
@@ -550,7 +708,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "green-ombre-tulle-skirt-zngw",
@@ -568,7 +731,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "balloon-sleeve-denim-jac-spt0",
@@ -589,7 +757,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "denim-tie-up-shorts-tk5u",
@@ -609,7 +782,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "polka-dot-satin-t-back-7eis",
@@ -628,7 +806,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "black-cape-lxl8",
@@ -647,7 +830,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "fringe-top-black-7as4",
@@ -666,7 +854,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "bell-bottoms-qiwl",
@@ -686,7 +879,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "off-white-satin-t-back-vaj2",
@@ -704,7 +902,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     },
     {
       "id": "black-biker-vest-letk",
@@ -725,7 +928,12 @@
       "status": "live",
       "collections": [
         "the-opening-act-issue-001"
-      ]
+      ],
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      }
     }
   ],
   "looks": [
@@ -931,7 +1139,128 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-11-19T15:17:56.689Z",
+    "updatedAt": "2026-12-04T20:24:59.629Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
+  },
+  "pages": {
+    "story": {
+      "title": "OUR STORY",
+      "p1": "Fashion is one thing we’ve always shared a common love for growing up, as sisters - apart from food, of course haha. For a while now we’d been on a hunt for fashion that was expressive, functional and fun. For pieces with fun silhouettes and those that could be styled in multiple way.",
+      "p2": "And after being unable to find that, we decided to take matters into our own hands and build this playground for fashion and share it with the world. We live by the fact that clothing is an extension of your personality. Almost like an introduction, or the first statement you make without saying a word.",
+      "philosophy": "\"Forewrd Studio is built around this idea. Inspired by the word foreword — an introduction. \"",
+      "p3": "We see every outfit as an opening line. A chance to set the tone, play around, and say a little something about yourself. We truly believe, the way you choose to express yourself says so much about who you are and what you wear is a big part of that. Every piece we design is created with utmost love and intention.",
+      "p4": "We’re Meeti & Priyal, the sisters behind Forewrd Studio. And we’re building a space where fashion feels more fun and less intimidating, where you can experiment with pieces, dress for the plot, and slip into character however you’d like.",
+      "p5": "Ready to find your opening line?",
+      "cta": "View the Collection"
+    },
+    "contact": {
+      "label": "Get in Touch",
+      "title": "LET'S TALK",
+      "body": "Every Forewrd Studio piece is made-to-order. We also offer custom sizing. To place an order, discuss sizing, or just say hello — reach out on WhatsApp or Instagram. We'd love to hear from you.",
+      "instagram": "https://www.instagram.com/forewrd.studio/",
+      "email": "forewrdstudio@gmail.com",
+      "whatsapp": "919167077708"
+    },
+    "sizeGuide": {
+      "label": "Fit & Measurements",
+      "intro": "Every FOREWRD piece is made-to-order. Use this guide as a starting point, we'll confirm your exact measurements on WhatsApp.",
+      "clothingTitle": "Clothing",
+      "headers": [
+        "Size",
+        "Bust",
+        "Waist",
+        "Hips",
+        "Shoulder"
+      ],
+      "rows": [
+        [
+          "XS",
+          "32\"",
+          "26\"",
+          "35\"",
+          "14\""
+        ],
+        [
+          "S",
+          "34\"",
+          "28\"",
+          "37\"",
+          "14.5\""
+        ],
+        [
+          "M",
+          "36\"",
+          "30\"",
+          "39\"",
+          "15\""
+        ],
+        [
+          "L",
+          "38\"",
+          "32\"",
+          "41\"",
+          "15.5\""
+        ],
+        [
+          "XL",
+          "40\"",
+          "34\"",
+          "43\"",
+          "16\""
+        ]
+      ],
+      "howTitle": "How to Measure",
+      "how": [
+        {
+          "label": "Bust",
+          "text": "Measure around the fullest part of your chest, keeping the tape level."
+        },
+        {
+          "label": "Waist",
+          "text": "Measure the narrowest part of your natural waistline."
+        },
+        {
+          "label": "Hips",
+          "text": "Measure around the widest part of your hips."
+        },
+        {
+          "label": "Shoulder",
+          "text": "Measure from shoulder seam to shoulder seam across the back."
+        }
+      ],
+      "note": "Between sizes or unsure? Don't worry — since every piece is made-to-order, we can adjust to your exact measurements. Just reach out and we'll guide you."
+    }
+  },
+  "homepage": {
+    "slides": [
+      {
+        "number": "01",
+        "name": "Metallic\nBlue\nSet",
+        "imgA": "",
+        "imgB": "assets/looks/look-1-b.png",
+        "link": "collection.html#look-1"
+      },
+      {
+        "number": "02",
+        "name": "Cropped Denim Jacket\n& Denim Zipper Skirt",
+        "imgA": "assets/looks/look-2-a.png",
+        "imgB": "assets/looks/look-2-b.png",
+        "link": "collection.html#look-2"
+      },
+      {
+        "number": "03",
+        "name": "Asymmetrical Peplum\nCorset &\nCherry Brown Jorts",
+        "imgA": "assets/looks/look-3-a.png",
+        "imgB": "assets/looks/look-3-b.png",
+        "link": "collection.html#look-6"
+      },
+      {
+        "number": "04",
+        "name": "Asymmetrical Peplum\nCorset &\nHarem Pants",
+        "imgA": "assets/looks/look-4-a.png",
+        "imgB": "assets/looks/look-4-b.png",
+        "link": "collection.html#look-7"
+      }
+    ]
   }
 }
