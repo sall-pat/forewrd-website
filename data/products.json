@@ -22,6 +22,11 @@
         "active": false,
         "percent": 0
       }
+    },
+    {
+      "id": "collection-2",
+      "name": "collection 2",
+      "status": "live"
     }
   ],
   "categories": [
@@ -1139,7 +1144,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-04T20:28:59.777Z",
+    "updatedAt": "2026-12-07T14:08:41.888Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
