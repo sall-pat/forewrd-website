@@ -22,11 +22,6 @@
         "active": false,
         "percent": 0
       }
-    },
-    {
-      "id": "collection-2",
-      "name": "collection 2",
-      "status": "live"
     }
   ],
   "categories": [
@@ -51,14 +46,13 @@
       ],
       "desc": "Dramatic Balloon sleeves with metal hardware detailing|Corset back panel to adjust and cinch the waist|Jacket zipper opening|Fit: Fitted silhouette with an adjustable corset back",
       "status": "live",
-      "soldOut": true,
+      "soldOut": false,
       "discount": {
         "type": "none",
         "value": ""
       },
       "collections": [
-        "the-opening-act-issue-001",
-        "collection-2"
+        "the-opening-act-issue-001"
       ]
     },
     {
@@ -1145,7 +1139,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-07T14:09:26.133Z",
+    "updatedAt": "2026-12-07T14:19:21.633Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
