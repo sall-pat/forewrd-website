@@ -51,14 +51,15 @@
       ],
       "desc": "Dramatic Balloon sleeves with metal hardware detailing|Corset back panel to adjust and cinch the waist|Jacket zipper opening|Fit: Fitted silhouette with an adjustable corset back",
       "status": "live",
-      "collections": [
-        "the-opening-act-issue-001"
-      ],
-      "soldOut": false,
+      "soldOut": true,
       "discount": {
         "type": "none",
         "value": ""
-      }
+      },
+      "collections": [
+        "the-opening-act-issue-001",
+        "collection-2"
+      ]
     },
     {
       "id": "mb-bra",
@@ -1144,7 +1145,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-07T14:08:41.888Z",
+    "updatedAt": "2026-12-07T14:09:26.133Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
