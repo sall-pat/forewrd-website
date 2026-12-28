@@ -849,22 +849,22 @@
       "category": "tops",
       "folder": "tops",
       "images": [
-        "piece-1.jpeg",
-        "piece-2.jpeg",
-        "piece-3.jpeg",
-        "piece-4.jpeg",
+        "fringe-top-black-7as4-1.jpeg",
+        "fringe-top-black-7as4-2.jpeg",
+        "fringe-top-black-7as4-3.jpeg",
+        "fringe-top-black-7as4-4.jpeg",
         "fringe-top-black-7as4-5.jpeg"
       ],
       "desc": "Adjustable knotted sleeve detailing|Extra long sash at the back",
       "status": "live",
-      "collections": [
-        "the-opening-act-issue-001"
-      ],
       "soldOut": false,
       "discount": {
         "type": "none",
         "value": ""
-      }
+      },
+      "collections": [
+        "the-opening-act-issue-001"
+      ]
     },
     {
       "id": "bell-bottoms-qiwl",
@@ -1168,7 +1168,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-28T05:44:02.197Z",
+    "updatedAt": "2026-12-28T05:45:40.968Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
