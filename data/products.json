@@ -22,6 +22,11 @@
         "active": false,
         "percent": 0
       }
+    },
+    {
+      "id": "issue-002",
+      "name": "Issue: 002",
+      "status": "live"
     }
   ],
   "categories": [
@@ -934,6 +939,30 @@
         "type": "none",
         "value": ""
       }
+    },
+    {
+      "id": "green-denim-wide-leg-pan-qng0",
+      "name": "Green Denim Wide Leg Pants",
+      "price": "₹ 7,900",
+      "category": "bottoms",
+      "folder": "bottoms",
+      "images": [
+        "green-denim-wide-leg-pan-1.jpeg",
+        "green-denim-wide-leg-pan-2.jpeg",
+        "green-denim-wide-leg-pan-3.jpeg",
+        "green-denim-wide-leg-pan-4.jpeg",
+        "green-denim-wide-leg-pan-5.jpeg"
+      ],
+      "desc": "High-waisted|Wide-leg, baggy fit|Adjustable waistband with metal hardware|Animal print panel on one side, tan on the other",
+      "status": "live",
+      "soldOut": false,
+      "discount": {
+        "type": "none",
+        "value": ""
+      },
+      "collections": [
+        "issue-002"
+      ]
     }
   ],
   "looks": [
@@ -1139,7 +1168,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-07T14:19:21.633Z",
+    "updatedAt": "2026-12-28T05:44:02.197Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
