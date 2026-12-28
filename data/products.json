@@ -26,7 +26,11 @@
     {
       "id": "issue-002",
       "name": "Issue: 002",
-      "status": "live"
+      "status": "live",
+      "sale": {
+        "active": false,
+        "percent": 0
+      }
     }
   ],
   "categories": [
@@ -1168,7 +1172,7 @@
     }
   ],
   "_meta": {
-    "updatedAt": "2026-12-28T05:45:40.968Z",
+    "updatedAt": "2026-12-28T07:30:29.958Z",
     "note": "Source of truth for the FOREWRD collection page. Edited via the admin panel."
   },
   "pages": {
